@@ -69,6 +69,8 @@ class Drink {
       glassWidth = 80;
       glassHeight = 120;
     }
+    glassWidth *= 0.4;
+    glassHeight *= 0.4;
   }
   void drawTemp() {
     if (temp.equals("Hot")) {
@@ -129,7 +131,7 @@ class Drink {
     float minY =  - (glassHeight*0.7) + bubbleRadius;
     float maxY =  - bubbleRadius;
 
-    
+
 
     for (int i = 0; i < rating; i++) {
       boolean overlapping = true;
@@ -137,26 +139,57 @@ class Drink {
       while (overlapping && attempts < 100) {
         float newX = random(minX, maxX);
         float newY = random(minY, maxY);
-        
+
         overlapping = false;
-        
+
         for (int j = 0; j < i; j++) {
           float distance = dist(newX, newY, bubbleX[j], bubbleY[j]);
-          
+
           if (distance < bubbleDiameter + 1) {
             overlapping = true;
             break;
-          
           }
-          
         }
         if (!overlapping) {
-        bubbleX[i] = newX;
-        bubbleY[i] = newY;
+          bubbleX[i] = newX;
+          bubbleY[i] = newY;
         }
         attempts++;
       }
-      
     }
+  }
+  int hourToMinutes() {
+    String[] timeParts = split(time, ":");
+    int hours = int(timeParts[0]) * 60;
+    int minutes = int(timeParts[1]);
+    return hours + minutes;
+  }
+  int dateToDays() {
+    String[] dateParts = split(date, "-");
+    int day = int(dateParts[0]);
+    String month = dateParts[1];
+    if (month.equals("Oct"))
+    {
+      return day - 29;
+    } else
+    {
+      return day + 2;
+    }
+  }
+  int totalMinutes() {
+    return (dateToDays() * 1440) + hourToMinutes();
+  }
+  boolean overlaps(Drink other){
+  float distanceX = abs(x - other.x);
+  float minDistanceX = glassWidth/2 + other.glassWidth/2 + 1;
+  
+  float top = y - glassHeight*1.35;
+  float bottom = y;
+  float otherTop = other.y - other.glassHeight*1.35;
+  float otherBottom = other.y;
+  
+  boolean verticalOverlap = top < otherBottom && bottom > otherTop;
+  boolean horizontalOverlap = minDistanceX > distanceX;
+  return verticalOverlap && horizontalOverlap;
   }
 }
