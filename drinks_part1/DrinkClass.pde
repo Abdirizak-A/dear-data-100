@@ -30,17 +30,22 @@ class Drink {
     y = 200;
   }
   void drawGlass() {
-    stroke(0);
+    
+    stroke(4);
     line(x - glassWidth/2, y - glassHeight, x - (glassWidth*0.75) / 2, y);
     line(x - (glassWidth*0.75) / 2, y, x + (glassWidth*0.75) / 2, y);
     line(x + glassWidth/2, y - glassHeight, x + (glassWidth*0.75) / 2, y);
   }
   void drawLiquid() {
     noStroke();
-    if (drink.equals("Coffee") || drink.equals("Tea"))
+    if (drink.equals("Coffee"))
     {
       fill(165, 117, 65);
-    } else if (drink.contains("Choc"))
+    } 
+    else if(drink.equals("Tea")){
+      fill(180, 145, 98);
+    }
+    else if (drink.contains("Choc"))
     {
       fill(82, 59, 16);
     } else if (drink.equals("Water"))
@@ -192,4 +197,51 @@ class Drink {
   boolean horizontalOverlap = minDistanceX > distanceX;
   return verticalOverlap && horizontalOverlap;
   }
+  boolean isHovered() {
+    float left = x-glassWidth/2;
+    float right = x + glassWidth/2;
+    float top = y - glassHeight;
+    float bottom = y;
+    if (mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom) {
+      return true;
+    }
+    else {
+      return false;
+    }
+  
+  }
+  void drawToolTip(){
+    pushStyle();
+    float tooltipX = mouseX +15;
+    float tooltipY = mouseY +15;
+    float tooltipWidth = 200;
+    float tooltipHeight = 150;
+    if (tooltipX + tooltipWidth > width){
+      tooltipX = mouseX - tooltipWidth -15;
+    }
+    if (tooltipY + tooltipHeight> graphHeight - bottomMargin){
+      tooltipY = mouseY - tooltipHeight - 15;
+    }
+    fill(255);
+    stroke(62, 45, 7);
+    strokeWeight(1);
+    rect(tooltipX, tooltipY, tooltipWidth, tooltipHeight, 5);
+    fill(62, 45, 7);
+    textAlign(LEFT, TOP);
+    textSize(16);
+    
+    text(drink, tooltipX +10, tooltipY + 10);
+    textSize(12);
+    text(date, tooltipX + 10, tooltipY + 35);
+    text(time, tooltipX + 10, tooltipY + 52);
+    text(location, tooltipX+10, tooltipY + 69);
+    text(size, tooltipX +10, tooltipY + 86);
+    text(temp, tooltipX + 10, tooltipY + 103);
+    text(rating, tooltipX + 10, tooltipY + 120);
+    
+    popStyle();
+  
+  
+}
+
 }
